@@ -1,0 +1,13 @@
+site_name: sync-on-you
+site_description: Synchronise deux répertoires avec comparaison de contenu et confirmation interactive.
+repo_url: https://github.com/jdhalimi/sync-on-you
+docs_dir: docs
+theme:
+  name: readthedocs
+
+nav:
+  - Accueil: index.md
+  - Installation: installation.md
+  - Utilisation: usage.md
+  - Rapports: rapports.md
+  - Différence avec rsync: rsync.md

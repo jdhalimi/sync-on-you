@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sync-on-you"
+version = "0.1.0"
+description = "Synchronise deux répertoires avec comparaison de contenu et confirmation interactive"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Jean-David Halimi" }]
+
+[project.scripts]
+sync-on-you = "sync_on_you.cli:main"
+
+[project.optional-dependencies]
+docs = ["mkdocs"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
