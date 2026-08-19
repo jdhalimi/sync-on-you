@@ -66,6 +66,10 @@ def test_sync_dry_run_does_not_write_files(tmp_path):
     (source / "new.txt").write_text("new content", encoding="utf-8")
     (source / "updated.txt").write_text("version 2", encoding="utf-8")
     (destination / "updated.txt").write_text("version 1", encoding="utf-8")
+    # La destination doit être plus ancienne que la source, sinon la protection
+    # anti-conflit s'applique (mtime à la nanoseconde sur APFS/ext4).
+    now = time.time()
+    os.utime(destination / "updated.txt", (now - 1000, now - 1000))
 
     report = sync_directories(source, destination, interactive=False, force=False, dry_run=True)
 
@@ -85,6 +89,9 @@ def test_sync_dry_run_summary_reports_pending_files(tmp_path, capsys):
     (source / "new.txt").write_text("new content", encoding="utf-8")
     (source / "updated.txt").write_text("version 2", encoding="utf-8")
     (destination / "updated.txt").write_text("version 1", encoding="utf-8")
+    # Idem : sans cela, "updated.txt" est classé en conflit (destination plus récente).
+    now = time.time()
+    os.utime(destination / "updated.txt", (now - 1000, now - 1000))
 
     sync_directories(source, destination, interactive=False, force=False, dry_run=True, summary=True)
 

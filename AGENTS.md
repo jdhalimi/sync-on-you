@@ -23,11 +23,20 @@ Un environnement conda nommé `sync-on-you` existe localement
 (`pip install -e .`). Créé via `conda env create -f environment.yml` s'il n'existe pas
 encore.
 
-Sur cette machine Windows, `python`/`py` ne sont pas utilisables directement dans le
-PATH par défaut — utiliser l'interpréteur de l'environnement conda explicitement :
+Le `python` du PATH par défaut n'est pas utilisable (absent sur Windows, version 3.9
+trop ancienne sur macOS) — utiliser l'interpréteur de l'environnement conda
+explicitement.
+
+Sur Windows :
 
 ```bash
 "/c/Users/Jean-David/miniforge3/envs/sync-on-you/python" -m pytest -q
+```
+
+Sur macOS :
+
+```bash
+~/miniforge3/envs/sync-on-you/bin/python -m pytest -q
 ```
 
 Ou, dans un shell où l'environnement conda est activé :
@@ -71,6 +80,12 @@ pytest -q
   (`skip`, raison "destination plus récente (conflit)"), même en mode `--dry-run`.
   `--force` outrepasse cette protection. Ne pas retirer cette vérification lors de
   futures modifications de la boucle `to_update` dans `sync.py`.
+
+- Tout test qui s'appuie sur la comparaison des mtimes (protection anti-conflit
+  "destination plus récente") doit fixer explicitement les dates via `os.utime`.
+  Deux `write_text()` consécutifs donnent le même mtime sur Windows mais des mtimes
+  distincts sur macOS/Linux (résolution à la nanoseconde), ce qui rend le test
+  dépendant de la plateforme.
 
 ## Historique des correctifs notables
 
